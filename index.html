@@ -3,15 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>indesclang</title>
+<title>Xifre Lliure Ultra UI</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
-
 *{margin:0;padding:0;box-sizing:border-box;}
 
 body{
-  font-family:'Orbitron',sans-serif;
+  font-family: system-ui, -apple-system, Arial, sans-serif;
   height:100vh;
   overflow:hidden;
   background: radial-gradient(circle at top,#001a12,#000);
@@ -21,7 +19,6 @@ body{
   color:#00ff9f;
 }
 
-/* GRID más verde hacker */
 body::before{
   content:"";
   position:absolute;
@@ -78,7 +75,6 @@ button{
   cursor:pointer;
   color:black;
   background:linear-gradient(45deg,#00ff9f,#00cc66,#00ffcc);
-  animation:gradientMove 5s infinite;
 }
 
 button:hover{
@@ -97,7 +93,6 @@ button:hover{
   font-size:18px;
 }
 
-/* partículas verdes */
 .dot{
   position:absolute;
   width:4px;
@@ -126,7 +121,7 @@ button:hover{
 </div>
 
 <script>
-// MAPA FIJO (no aleatorio)
+// MAPA FIJO
 const mapEncode = {
   a:" ", b:"q", c:"w", d:"e", e:"r", f:"t", g:"y", h:"u",
   i:"i", j:"o", k:"p", l:"a", m:"s", n:"d", ñ:"f",
@@ -135,14 +130,22 @@ const mapEncode = {
 };
 
 const mapDecode = {};
+
+// Construir decode normal
 for(let k in mapEncode){
   mapDecode[mapEncode[k]] = k;
 }
 
-// MAYÚSCULAS
+// 🔥 FIX CLAVE:
+// espacio → "a"
+mapDecode[" "] = "a";
+
+// MAYÚSCULAS (sin romper el espacio)
 for(let k in mapEncode){
-  mapEncode[k.toUpperCase()] = mapEncode[k].toUpperCase();
-  mapDecode[mapEncode[k].toUpperCase()] = k.toUpperCase();
+  if(k !== "a"){
+    mapEncode[k.toUpperCase()] = mapEncode[k].toUpperCase();
+    mapDecode[mapEncode[k].toUpperCase()] = k.toUpperCase();
+  }
 }
 
 function traducir(){
@@ -152,9 +155,11 @@ function traducir(){
   for(let c of text){
     if(mapEncode[c] !== undefined){
       res += mapEncode[c];
-    } else if(mapDecode[c] !== undefined){
+    } 
+    else if(mapDecode[c] !== undefined){
       res += mapDecode[c];
-    } else {
+    } 
+    else {
       res += c;
     }
   }
